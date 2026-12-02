@@ -240,7 +240,7 @@ fn declare(plist: &Path, icon: &str) -> Result<(), String> {
     set(
         "UTExportedTypeDeclarations",
         format!(
-            r#"[{{"UTTypeIdentifier":"{UTI}","UTTypeDescription":"Shape board","UTTypeConformsTo":["public.plain-text"],"UTTypeIconFile":"document.icns","UTTypeReferenceURL":"https://dobrinov.github.io/shape/","UTTypeTagSpecification":{{"public.filename-extension":["shape","diagram"]}}}}]"#
+            r#"[{{"UTTypeIdentifier":"{UTI}","UTTypeDescription":"Shape board","UTTypeConformsTo":["public.plain-text"],"UTTypeIconFile":"document.icns","UTTypeReferenceURL":"https://dobrinov.github.io/tools/shape/","UTTypeTagSpecification":{{"public.filename-extension":["shape","diagram"]}}}}]"#
         ),
     )?;
     set(

@@ -8,7 +8,7 @@
 
 A board is a plain text file in your repository, so it diffs, merges and reviews like code. There is no account, no server and no new bill. The command is `shape` (`diagram` still works, from before the rename) and boards are `.shape` files (`.diagram` ones still open); the engine is Rust compiled to WebAssembly, so the CLI, the editor, the embeddable library and the Rust crate share it.
 
-**[Try it in your browser](https://dobrinov.github.io/shape/app/)** (no install needed) · [Website](https://dobrinov.github.io/shape/) · [Examples](https://dobrinov.github.io/shape/examples/) · [Language reference](crates/core/LANGUAGE.md)
+**[Try it in your browser](https://dobrinov.github.io/shape/app/)** (no install needed) · [Website](https://dobrinov.github.io/tools/shape/) · [Examples](https://dobrinov.github.io/shape/examples/) · [Language reference](crates/core/LANGUAGE.md)
 
 ![The Shape editor: a mindmap, a kanban board, a sequence diagram and a decision record on one board](assets/screenshot.png)
 

@@ -564,7 +564,7 @@ mod native {
             app.activate();
         }
 
-        const SITE: &str = "https://dobrinov.github.io/shape/";
+        const SITE: &str = "https://dobrinov.github.io/tools/shape/";
 
         pub fn menu(proxy: EventLoopProxy<Ev>) -> Menu {
             let cmd = |key| Some(Accelerator::new(Modifiers::META, key));

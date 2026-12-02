@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Builds the static GitHub Pages site (landing page, the example, playground).
+# Builds the static GitHub Pages site (the example, playground, installers; the
+# root redirects to the landing page at https://dobrinov.github.io/tools/shape/).
 # Usage: scripts/build-site.sh [OUT_DIR]   (default: ./docs)
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -17,25 +18,9 @@ rm -rf "$OUT"
 mkdir -p "$OUT/app/pkg" "$OUT/examples"
 subst() { sed -e "s#{{REPO_URL}}#$REPO_URL#g" -e "s#{{SITE_URL}}#$SITE_URL#g" "$1" > "$2"; }
 
+# the landing page moved to https://dobrinov.github.io/tools/shape/: site/index.html redirects there
 subst "$ROOT/site/index.html" "$OUT/index.html"
-# the changelog section is rendered from CHANGELOG.md
-python3 - "$OUT/index.html" "$(python3 "$ROOT/scripts/changelog.py" html)" <<'PY'
-import sys
-page, fragment = sys.argv[1:3]
-html = open(page).read()
-assert "<!-- CHANGELOG -->" in html, "site/index.html lost its <!-- CHANGELOG --> marker"
-open(page, "w").write(html.replace("<!-- CHANGELOG -->", fragment, 1))
-PY
-# the live board in the hero is site/hero.shape
-python3 - "$OUT/index.html" "$ROOT/site/hero.shape" <<'PY'
-import sys
-page, hero = sys.argv[1:3]
-html, board = open(page).read(), open(hero).read()
-assert "{{HERO}}" in html, "site/index.html lost its {{HERO}} marker"
-assert "</script" not in board.lower()
-open(page, "w").write(html.replace("{{HERO}}", board.rstrip("\n"), 1))
-PY
-cp "$ROOT/site/site.css" "$ROOT/site/og.png" "$ROOT/site/apple-touch-icon.png" "$ROOT/site/merge.png" "$ROOT/web/favicon.svg" "$OUT/"
+cp "$ROOT/site/site.css" "$ROOT/site/og.png" "$ROOT/site/apple-touch-icon.png" "$ROOT/web/favicon.svg" "$OUT/"
 # the installers the install section points to (irm …/install.ps1 | iex, curl …/install.sh | sh)
 cp "$ROOT/site/install.ps1" "$ROOT/site/install.sh" "$OUT/"
 # the feature tour: a picture per feature, drawn from site/tour/*.shape
