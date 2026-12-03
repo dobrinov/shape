@@ -20,7 +20,7 @@ subst() { sed -e "s#{{REPO_URL}}#$REPO_URL#g" -e "s#{{SITE_URL}}#$SITE_URL#g" "$
 
 # the landing page moved to https://dobrinov.github.io/tools/shape/: site/index.html redirects there
 subst "$ROOT/site/index.html" "$OUT/index.html"
-cp "$ROOT/site/site.css" "$ROOT/site/apple-touch-icon.png" "$ROOT/web/favicon.svg" "$OUT/"
+cp "$ROOT/site/site.css" "$ROOT/web/favicon.svg" "$OUT/"
 # the installers the install section points to (irm …/install.ps1 | iex, curl …/install.sh | sh)
 cp "$ROOT/site/install.ps1" "$ROOT/site/install.sh" "$OUT/"
 # the feature tour: a picture per feature, drawn from site/tour/*.shape
@@ -64,10 +64,10 @@ PY
 python3 - "$OUT" <<'PY'
 import hashlib, pathlib, re, sys
 out = pathlib.Path(sys.argv[1])
-ver = {n: hashlib.sha1((out / n).read_bytes()).hexdigest()[:8] for n in ("favicon.svg", "apple-touch-icon.png")}
+ver = {n: hashlib.sha1((out / n).read_bytes()).hexdigest()[:8] for n in ("favicon.svg",)}
 for page in out.rglob("*.html"):
     html = page.read_text()
-    new = re.sub(r'((?:\.\./)*(?:favicon\.svg|apple-touch-icon\.png))(?=")',
+    new = re.sub(r'((?:\.\./)*favicon\.svg)(?=")',
                  lambda m: m.group(1) + "?v=" + ver[m.group(1).rsplit("/", 1)[-1]], html)
     if new != html:
         page.write_text(new)
